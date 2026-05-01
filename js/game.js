@@ -17,11 +17,13 @@ class Game {
         this.particles = [];
         
         this.enemySpawnTimer = 0;
-        this.enemySpawnInterval = 60;
+        this.enemySpawnInterval = 120;
         this.difficulty = 1;
         this.wave = 1;
         this.waveTimer = 0;
-        this.waveInterval = 600;
+        this.waveInterval = 900;
+        this.gameStartDelay = 0;
+        this.gameStartDelayDuration = 180;
         
         this.backgroundStars = [];
         this.initBackgroundStars();
@@ -77,6 +79,10 @@ class Game {
         this.wave = 1;
         this.waveTimer = 0;
         this.enemySpawnTimer = 0;
+        this.gameStartDelay = this.gameStartDelayDuration;
+        
+        this.player.invincible = true;
+        this.player.invincibleTimer = this.gameStartDelayDuration;
         
         this.updateUI();
     }
@@ -103,6 +109,17 @@ class Game {
     
     update() {
         this.updateBackgroundStars();
+        
+        if (this.gameStartDelay > 0) {
+            this.gameStartDelay--;
+            
+            if (this.player && this.player.active) {
+                this.player.update();
+            }
+            
+            this.renderGameStartDelay();
+            return;
+        }
         
         if (this.player && this.player.active) {
             this.player.update();
@@ -181,6 +198,41 @@ class Game {
         this.ctx.font = '14px Courier New';
         this.ctx.textAlign = 'right';
         this.ctx.fillText(`第 ${this.wave} 波`, this.width - 10, 60);
+    }
+    
+    renderGameStartDelay() {
+        this.ctx.fillStyle = '#000';
+        this.ctx.fillRect(0, 0, this.width, this.height);
+        
+        this.drawBackgroundStars();
+        this.drawBaseLine();
+        
+        if (this.player && this.player.active) {
+            this.player.draw(this.ctx);
+        }
+        
+        const countdown = Math.ceil(this.gameStartDelay / 60);
+        
+        this.ctx.save();
+        this.ctx.fillStyle = '#00ffff';
+        this.ctx.shadowColor = '#00ffff';
+        this.ctx.shadowBlur = 20;
+        this.ctx.font = 'bold 72px Courier New';
+        this.ctx.textAlign = 'center';
+        this.ctx.textBaseline = 'middle';
+        
+        if (countdown > 0) {
+            this.ctx.fillText(countdown, this.width / 2, this.height / 2);
+        } else {
+            this.ctx.fillText('开始！', this.width / 2, this.height / 2);
+        }
+        
+        this.ctx.shadowBlur = 0;
+        this.ctx.font = '18px Courier New';
+        this.ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        this.ctx.fillText('准备战斗！', this.width / 2, this.height / 2 + 80);
+        
+        this.ctx.restore();
     }
     
     updateEnemies() {
@@ -321,13 +373,13 @@ class Game {
     
     getRandomEnemyType() {
         const rand = Math.random();
-        const waveBonus = Math.min(this.wave * 0.05, 0.4);
+        const waveBonus = Math.min(this.wave * 0.03, 0.25);
         
         if (this.wave % 5 === 0 && this.enemies.filter(e => e.type === 'boss').length === 0) {
             return 'boss';
         }
         
-        if (rand < 0.5 - waveBonus) {
+        if (rand < 0.6 - waveBonus) {
             return 'normal';
         } else if (rand < 0.75) {
             return 'fast';
@@ -370,8 +422,8 @@ class Game {
         if (this.waveTimer >= this.waveInterval) {
             this.waveTimer = 0;
             this.wave++;
-            this.difficulty = 1 + this.wave * 0.1;
-            this.enemySpawnInterval = Math.max(30, 60 - this.wave * 2);
+            this.difficulty = 1 + this.wave * 0.05;
+            this.enemySpawnInterval = Math.max(60, 120 - this.wave * 5);
         }
     }
     

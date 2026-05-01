@@ -24,7 +24,7 @@ class Enemy {
                 this.width = 35;
                 this.height = 35;
                 this.health = 30 * difficulty;
-                this.speed = 2 + difficulty * 0.3;
+                this.speed = 1.2 + difficulty * 0.15;
                 this.scoreValue = 100;
                 this.color = '#ff4444';
                 this.canShoot = false;
@@ -34,7 +34,7 @@ class Enemy {
                 this.width = 30;
                 this.height = 30;
                 this.health = 20 * difficulty;
-                this.speed = 4 + difficulty * 0.5;
+                this.speed = 2 + difficulty * 0.25;
                 this.scoreValue = 150;
                 this.color = '#ffaa00';
                 this.canShoot = false;
@@ -44,22 +44,22 @@ class Enemy {
                 this.width = 50;
                 this.height = 50;
                 this.health = 100 * difficulty;
-                this.speed = 1 + difficulty * 0.2;
+                this.speed = 0.8 + difficulty * 0.1;
                 this.scoreValue = 300;
                 this.color = '#aa44ff';
                 this.canShoot = true;
-                this.shootInterval = 90;
+                this.shootInterval = 120;
                 break;
                 
             case 'boss':
                 this.width = 80;
                 this.height = 80;
                 this.health = 500 * difficulty;
-                this.speed = 1 + difficulty * 0.1;
+                this.speed = 0.6 + difficulty * 0.05;
                 this.scoreValue = 2000;
                 this.color = '#ff0066';
                 this.canShoot = true;
-                this.shootInterval = 60;
+                this.shootInterval = 90;
                 this.attackPattern = 0;
                 break;
                 
@@ -67,7 +67,7 @@ class Enemy {
                 this.width = 35;
                 this.height = 35;
                 this.health = 30;
-                this.speed = 2;
+                this.speed = 1.2;
                 this.scoreValue = 100;
                 this.color = '#ff4444';
                 this.canShoot = false;
