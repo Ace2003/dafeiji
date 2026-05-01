@@ -23,7 +23,7 @@ class Enemy {
             case 'normal':
                 this.width = 35;
                 this.height = 35;
-                this.health = 30 * difficulty;
+                this.health = 15 * difficulty;
                 this.speed = 1.2 + difficulty * 0.15;
                 this.scoreValue = 100;
                 this.color = '#ff4444';
@@ -33,7 +33,7 @@ class Enemy {
             case 'fast':
                 this.width = 30;
                 this.height = 30;
-                this.health = 20 * difficulty;
+                this.health = 10 * difficulty;
                 this.speed = 2 + difficulty * 0.25;
                 this.scoreValue = 150;
                 this.color = '#ffaa00';
@@ -43,7 +43,7 @@ class Enemy {
             case 'heavy':
                 this.width = 50;
                 this.height = 50;
-                this.health = 100 * difficulty;
+                this.health = 40 * difficulty;
                 this.speed = 0.8 + difficulty * 0.1;
                 this.scoreValue = 300;
                 this.color = '#aa44ff';
@@ -54,7 +54,7 @@ class Enemy {
             case 'boss':
                 this.width = 80;
                 this.height = 80;
-                this.health = 500 * difficulty;
+                this.health = 200 * difficulty;
                 this.speed = 0.6 + difficulty * 0.05;
                 this.scoreValue = 2000;
                 this.color = '#ff0066';
@@ -66,7 +66,7 @@ class Enemy {
             default:
                 this.width = 35;
                 this.height = 35;
-                this.health = 30;
+                this.health = 15;
                 this.speed = 1.2;
                 this.scoreValue = 100;
                 this.color = '#ff4444';

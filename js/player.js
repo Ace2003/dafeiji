@@ -21,7 +21,7 @@ class Player {
         this.shootInterval = 10;
         
         this.skills = {
-            shield: { available: false, cooldown: 0, maxCooldown: 300 },
+            shield: { available: true, cooldown: 0, maxCooldown: 300 },
             bomb: { available: false, cooldown: 0, maxCooldown: 600 },
             rage: { available: false, cooldown: 0, maxCooldown: 480, active: false, duration: 0 }
         };

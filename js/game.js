@@ -307,7 +307,7 @@ class Game {
                         this.score += enemy.scoreValue;
                         this.updateUI();
                         
-                        if (Math.random() < 0.15) {
+                        if (Math.random() < 0.5) {
                             this.spawnPowerup(enemy.x, enemy.y);
                         }
                     }
@@ -335,8 +335,9 @@ class Game {
             }
             
             if (enemy.y + enemy.height > this.height - 50) {
-                this.gameOver();
-                return;
+                this.player.takeDamage(20);
+                enemy.active = false;
+                this.createExplosion(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2);
             }
         }
         
@@ -373,24 +374,41 @@ class Game {
     
     getRandomEnemyType() {
         const rand = Math.random();
-        const waveBonus = Math.min(this.wave * 0.03, 0.25);
+        const waveBonus = Math.min(this.wave * 0.02, 0.2);
         
-        if (this.wave % 5 === 0 && this.enemies.filter(e => e.type === 'boss').length === 0) {
+        if (this.wave % 10 === 0 && this.enemies.filter(e => e.type === 'boss').length === 0) {
             return 'boss';
         }
         
-        if (rand < 0.6 - waveBonus) {
+        if (rand < 0.7 - waveBonus) {
             return 'normal';
-        } else if (rand < 0.75) {
+        } else if (rand < 0.85) {
             return 'fast';
         } else {
-            return 'heavy';
+            if (this.wave >= 3) {
+                return 'heavy';
+            } else {
+                return 'normal';
+            }
         }
     }
     
     spawnPowerup(x, y) {
-        const types = ['weapon', 'shield', 'health', 'score', 'skill'];
-        const type = types[Math.floor(Math.random() * types.length)];
+        const rand = Math.random();
+        let type;
+        
+        if (rand < 0.3) {
+            type = 'weapon';
+        } else if (rand < 0.5) {
+            type = 'skill';
+        } else if (rand < 0.7) {
+            type = 'health';
+        } else if (rand < 0.85) {
+            type = 'shield';
+        } else {
+            type = 'score';
+        }
+        
         const powerup = new Powerup(x, y, type, this);
         this.powerups.push(powerup);
     }
